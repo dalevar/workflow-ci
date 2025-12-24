@@ -37,7 +37,6 @@ jobs:
 
       - name: Debug list mlruns
         run: |
-          cd workflow-CI
           echo "==== List mlruns/0 ===="
           ls -l mlruns/0 || echo "mlruns/0 not found"
           echo "==== List mlruns/0/*/artifacts ===="
@@ -50,7 +49,6 @@ jobs:
 
       - name: Get latest MLflow run_id
         run: |
-          cd workflow-CI
           RUN_ID=$(ls -td mlruns/0/*/ | head -n 1 | cut -d'/' -f3)
           if [ -z "$RUN_ID" ]; then
             echo "No MLflow run found!"
@@ -61,7 +59,6 @@ jobs:
 
       - name: Build Docker Model
         run: |
-          cd workflow-CI
           mlflow models build-docker --model-uri "runs:/$RUN_ID/model" --name "heart-disease-ml"
 
       - name: Log in to Docker Hub
